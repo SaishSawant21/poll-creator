@@ -23,7 +23,11 @@ export const POST = async (req) => {
     const token = await signToken({ userId: user.id });
 
     const response = NextResponse.json(
-      { code: 200, message: "Login successful" },
+      { code: 200, 
+        message: "Login successful",
+        token: token,
+        user: { id: user.id, email: user.email, name: user.name }
+      },
       { status: 200 }
     );
 
